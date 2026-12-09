@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { AuthUser } from '../auth/Login';
+import { API_BASE_URL } from '../../api';
 
 interface StudentProfileData {
   userId: number;
@@ -34,7 +35,7 @@ export default function Profile({ user }: ProfileProps) {
     let active = true;
     setLoading(true);
 
-    fetch(`http://localhost:8080/api/students/user/${user.id}`)
+    fetch(`${API_BASE_URL}/api/students/user/${user.id}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!active || !data) return;
@@ -109,7 +110,7 @@ export default function Profile({ user }: ProfileProps) {
 
     setSaving(true);
     try {
-      const res = await fetch('http://localhost:8080/api/students/profile', {
+      const res = await fetch(`${API_BASE_URL}/api/students/profile`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

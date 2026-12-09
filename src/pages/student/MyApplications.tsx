@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { AuthUser } from '../auth/Login';
 import type { PlacementDrive } from './PlacementDrives';
+import { API_BASE_URL } from '../../api';
 
 interface ApplicationItem {
   id: number;
@@ -35,7 +36,7 @@ export default function MyApplications({ user }: MyApplicationsProps) {
   const loadData = async () => {
     setLoading(true);
     try {
-      const drivesRes = await fetch('http://localhost:8080/api/drives');
+      const drivesRes = await fetch(`${API_BASE_URL}/api/drives`);
       if (drivesRes.ok) {
         const drivesData: PlacementDrive[] = await drivesRes.json();
         const map: Record<number, PlacementDrive> = {};
@@ -49,8 +50,8 @@ export default function MyApplications({ user }: MyApplicationsProps) {
 
       const appUrl =
         user.role === 'ADMIN'
-          ? 'http://localhost:8080/api/applications'
-          : `http://localhost:8080/api/applications/student/${user.id}`;
+          ? `${API_BASE_URL}/api/applications`
+          : `${API_BASE_URL}/api/applications/student/${user.id}`;
 
       const appsRes = await fetch(appUrl);
       if (appsRes.ok) {
@@ -79,7 +80,7 @@ export default function MyApplications({ user }: MyApplicationsProps) {
     setIsError(false);
     setUpdatingId(appId);
     try {
-      const res = await fetch(`http://localhost:8080/api/applications/${appId}/status`, {
+      const res = await fetch(`${API_BASE_URL}/api/applications/${appId}/status`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status }),

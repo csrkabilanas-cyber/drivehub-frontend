@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import LoginBackground from '../../components/LoginBackground';
+import { API_BASE_URL } from '../../api';
 
 export interface AuthUser {
   id: number;
@@ -173,8 +174,8 @@ function Login({ onLoginSuccess }: LoginProps) {
     const selectedRole = role.toUpperCase() as 'STUDENT' | 'ADMIN';
     const url =
       mode === 'login'
-        ? 'http://localhost:8080/api/auth/login'
-        : 'http://localhost:8080/api/auth/register';
+        ? `${API_BASE_URL}/api/auth/login`
+        : `${API_BASE_URL}/api/auth/register`;
 
     const payload =
       mode === 'login'

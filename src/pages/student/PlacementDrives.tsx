@@ -1,5 +1,7 @@
+
 import { useEffect, useMemo, useState } from 'react';
 import type { AuthUser } from '../auth/Login';
+import { API_BASE_URL } from '../../api';
 
 export interface PlacementDrive {
   id: number;
@@ -48,7 +50,7 @@ export default function PlacementDrives({ user }: PlacementDrivesProps) {
   const loadDrivesAndApplications = async () => {
     setLoading(true);
     try {
-      const drivesRes = await fetch('http://localhost:8080/api/drives');
+      const drivesRes = await fetch(`${API_BASE_URL}/api/drives`);
       if (drivesRes.ok) {
         const data = await drivesRes.json();
         setDrives(Array.isArray(data) ? data : []);
@@ -56,8 +58,8 @@ export default function PlacementDrives({ user }: PlacementDrivesProps) {
 
       if (user.role === 'STUDENT') {
         const [appsRes, profRes] = await Promise.all([
-          fetch(`http://localhost:8080/api/applications/student/${user.id}`),
-          fetch(`http://localhost:8080/api/students/user/${user.id}`),
+          fetch(`${API_BASE_URL}/api/applications/student/${user.id}`),
+          fetch(`${API_BASE_URL}/api/students/user/${user.id}`),
         ]);
 
         if (appsRes.ok) {
@@ -140,7 +142,7 @@ export default function PlacementDrives({ user }: PlacementDrivesProps) {
 
     setSubmittingDrive(true);
     try {
-      const res = await fetch('http://localhost:8080/api/drives', {
+      const res = await fetch(`${API_BASE_URL}/api/drives`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -177,7 +179,7 @@ export default function PlacementDrives({ user }: PlacementDrivesProps) {
     setIsError(false);
     setApplyingDriveId(driveId);
     try {
-      const res = await fetch('http://localhost:8080/api/applications/apply', {
+      const res = await fetch(`${API_BASE_URL}/api/applications/apply`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { AuthUser } from '../auth/Login';
+import { API_BASE_URL } from '../../api';
 
 interface DashboardProps {
   user: AuthUser;
@@ -14,7 +15,7 @@ export default function Dashboard({ user, onNavigate }: DashboardProps) {
   useEffect(() => {
     let active = true;
 
-    fetch('http://localhost:8080/api/drives')
+    fetch(`${API_BASE_URL}/api/drives`)
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
         if (active && Array.isArray(data)) setDriveCount(data.length);
@@ -23,8 +24,8 @@ export default function Dashboard({ user, onNavigate }: DashboardProps) {
 
     const appUrl =
       user.role === 'ADMIN'
-        ? 'http://localhost:8080/api/applications'
-        : `http://localhost:8080/api/applications/student/${user.id}`;
+        ? `${API_BASE_URL}/api/applications`
+        : `${API_BASE_URL}/api/applications/student/${user.id}`;
 
     fetch(appUrl)
       .then((res) => (res.ok ? res.json() : []))
@@ -34,7 +35,7 @@ export default function Dashboard({ user, onNavigate }: DashboardProps) {
       .catch(() => {});
 
     if (user.role === 'STUDENT') {
-      fetch(`http://localhost:8080/api/students/user/${user.id}`)
+      fetch(`${API_BASE_URL}/api/students/user/${user.id}`)
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (!active) return;
